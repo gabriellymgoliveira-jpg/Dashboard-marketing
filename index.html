@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório de Marketing & Leads — 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F5F6FA;
+      color: #1A1A2E;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #E8E9EF;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: #185FA5;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .header-title { font-size: 16px; font-weight: 600; color: #1A1A2E; }
+    .header-sub { font-size: 13px; color: #6B7280; margin-top: 1px; }
+    .badge-period {
+      font-size: 12px; font-weight: 500;
+      background: #EFF6FF; color: #185FA5;
+      border: 1px solid #BFDBFE;
+      padding: 5px 14px; border-radius: 20px;
+    }
+
+    /* ── Layout ── */
+    .page { max-width: 1140px; margin: 0 auto; padding: 32px 40px 48px; }
+
+    /* ── KPI grid ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid #E8E9EF;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .kpi-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .kpi-icon svg { width: 18px; height: 18px; }
+    .kpi-label { font-size: 12px; color: #6B7280; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; }
+    .kpi-value { font-size: 28px; font-weight: 600; color: #1A1A2E; margin: 4px 0 8px; line-height: 1; }
+    .kpi-delta { font-size: 12px; display: flex; align-items: center; gap: 4px; }
+    .delta-up   { color: #15803D; }
+    .delta-down { color: #B91C1C; }
+    .delta-arrow { font-size: 14px; line-height: 1; }
+
+    /* ── Chart row 1 ── */
+    .row-charts { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .row-charts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #E8E9EF;
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .card-title { font-size: 13px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6B7280; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ── Funnel ── */
+    .funnel-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .funnel-label { font-size: 13px; color: #6B7280; width: 110px; flex-shrink: 0; }
+    .funnel-track { flex: 1; background: #F3F4F6; border-radius: 5px; height: 24px; overflow: hidden; }
+    .funnel-bar {
+      height: 100%; border-radius: 5px;
+      display: flex; align-items: center;
+      padding-left: 10px;
+      font-size: 12px; font-weight: 600;
+      transition: width 0.5s ease;
+    }
+    .funnel-count { font-size: 12px; font-weight: 600; color: #374151; width: 58px; text-align: right; flex-shrink: 0; }
+
+    /* ── Sources table ── */
+    .source-row {
+      display: flex; align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .source-row:last-child { border-bottom: none; }
+    .source-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-right: 10px; }
+    .source-name { font-size: 13px; color: #374151; flex: 1; }
+    .source-track { width: 90px; background: #F3F4F6; border-radius: 3px; height: 4px; margin: 0 12px; overflow: hidden; }
+    .source-fill { height: 100%; border-radius: 3px; }
+    .source-num { font-size: 13px; font-weight: 600; color: #1A1A2E; width: 48px; text-align: right; }
+    .source-pct { font-size: 12px; color: #6B7280; width: 34px; text-align: right; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #9CA3AF;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #E8E9EF;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .row-charts, .row-charts2 { grid-template-columns: 1fr; }
+      .page { padding: 24px 20px 40px; }
+      .header { padding: 16px 20px; }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 14l4-5 3 3 4-6 3 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="header-title">Relatório de Marketing & Leads</div>
+      <div class="header-sub">Dados fictícios para apresentação</div>
+    </div>
+  </div>
+  <span class="badge-period">Jan – Jun 2025</span>
+</header>
+
+<main class="page">
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#EFF6FF;">
+        <svg viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 100 10A5 5 0 009 2zm0 0V1m0 0H8m1 0h1M4 16h10" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="kpi-label">Leads totais</div>
+      <div class="kpi-value">14.820</div>
+      <div class="kpi-delta delta-up"><span class="delta-arrow">↑</span> +18% vs período anterior</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#F0FDF4;">
+        <svg viewBox="0 0 18 18" fill="none"><path d="M2 12l4-4 3 3 4-5 3 3" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="kpi-label">Taxa de conversão</div>
+      <div class="kpi-value">6,4%</div>
+      <div class="kpi-delta delta-up"><span class="delta-arrow">↑</span> +1,2 p.p. vs período anterior</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#FFF7ED;">
+        <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#D97706" stroke-width="1.5"/><path d="M9 6v3l2 2" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="kpi-label">Custo por lead (CPL)</div>
+      <div class="kpi-value">R$ 38</div>
+      <div class="kpi-delta delta-down"><span class="delta-arrow">↓</span> -9% vs período anterior</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:#FDF4FF;">
+        <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="10" rx="2" stroke="#7C3AED" stroke-width="1.5"/><path d="M6 5V4a3 3 0 016 0v1" stroke="#7C3AED" stroke-width="1.5"/></svg>
+      </div>
+      <div class="kpi-label">MQLs gerados</div>
+      <div class="kpi-value">3.107</div>
+      <div class="kpi-delta delta-up"><span class="delta-arrow">↑</span> +22% vs período anterior</div>
+    </div>
+  </div>
+
+  <!-- Row 1: line chart + donut -->
+  <div class="row-charts">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Leads por mês</span>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-swatch" style="background:#185FA5"></span>Leads brutos</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#15803D"></span>MQLs</div>
+        </div>
+      </div>
+      <div style="position:relative; width:100%; height:220px;">
+        <canvas id="leadsChart" role="img" aria-label="Evolução mensal de leads brutos e MQLs de janeiro a junho de 2025">Jan: 1800 leads / 310 MQLs; Fev: 2100/390; Mar: 2400/480; Abr: 2600/560; Mai: 2950/660; Jun: 2970/707.</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Canais de aquisição</span>
+      </div>
+      <div style="position:relative; width:100%; height:160px;">
+        <canvas id="channelChart" role="img" aria-label="Distribuição de leads por canal: Orgânico 38%, Pago 27%, Email 18%, Referência 12%, Outros 5%">Orgânico 38%, Pago 27%, Email 18%, Referência 12%, Outros 5%.</canvas>
+      </div>
+      <div class="legend" style="margin-top:16px; flex-direction:column; gap:8px;">
+        <div class="legend-item"><span class="legend-swatch" style="background:#185FA5"></span>Orgânico — 38%</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#15803D"></span>Google Ads — 27%</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#D97706"></span>Email marketing — 18%</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#DB2777"></span>Indicações — 12%</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#9CA3AF"></span>Outros — 5%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: funnel + sources -->
+  <div class="row-charts2" style="margin-top:16px;">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Funil de conversão</span></div>
+      <div class="funnel-row">
+        <span class="funnel-label">Visitantes</span>
+        <div class="funnel-track"><div class="funnel-bar" style="width:100%; background:#185FA5; color:#EFF6FF;">231.400</div></div>
+      </div>
+      <div class="funnel-row">
+        <span class="funnel-label">Leads</span>
+        <div class="funnel-track"><div class="funnel-bar" style="width:64%; background:#1D6FA5; color:#EFF6FF;">14.820</div></div>
+      </div>
+      <div class="funnel-row">
+        <span class="funnel-label">MQLs</span>
+        <div class="funnel-track"><div class="funnel-bar" style="width:38%; background:#15803D; color:#F0FDF4;">3.107</div></div>
+      </div>
+      <div class="funnel-row">
+        <span class="funnel-label">SQLs</span>
+        <div class="funnel-track"><div class="funnel-bar" style="width:22%; background:#D97706; color:#FFF7ED;">948</div></div>
+      </div>
+      <div class="funnel-row">
+        <span class="funnel-label">Clientes</span>
+        <div class="funnel-track"><div class="funnel-bar" style="width:10%; background:#7C3AED; color:#FDF4FF;">248</div></div>
+      </div>
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid #F3F4F6; display:flex; gap:24px;">
+        <div>
+          <div style="font-size:11px; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.04em;">Lead → Cliente</div>
+          <div style="font-size:20px; font-weight:600; color:#1A1A2E; margin-top:2px;">1,7%</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.04em;">MQL → SQL</div>
+          <div style="font-size:20px; font-weight:600; color:#1A1A2E; margin-top:2px;">30,5%</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.04em;">SQL → Cliente</div>
+          <div style="font-size:20px; font-weight:600; color:#1A1A2E; margin-top:2px;">26,2%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">Top fontes de tráfego</span></div>
+      <div class="source-row">
+        <div class="source-dot" style="background:#185FA5"></div>
+        <div class="source-name">Google Orgânico</div>
+        <div class="source-track"><div class="source-fill" style="width:88%; background:#185FA5;"></div></div>
+        <div class="source-num">5.632</div>
+        <div class="source-pct">38%</div>
+      </div>
+      <div class="source-row">
+        <div class="source-dot" style="background:#15803D"></div>
+        <div class="source-name">Google Ads</div>
+        <div class="source-track"><div class="source-fill" style="width:63%; background:#15803D;"></div></div>
+        <div class="source-num">4.001</div>
+        <div class="source-pct">27%</div>
+      </div>
+      <div class="source-row">
+        <div class="source-dot" style="background:#D97706"></div>
+        <div class="source-name">Email marketing</div>
+        <div class="source-track"><div class="source-fill" style="width:47%; background:#D97706;"></div></div>
+        <div class="source-num">2.668</div>
+        <div class="source-pct">18%</div>
+      </div>
+      <div class="source-row">
+        <div class="source-dot" style="background:#DB2777"></div>
+        <div class="source-name">Indicações</div>
+        <div class="source-track"><div class="source-fill" style="width:31%; background:#DB2777;"></div></div>
+        <div class="source-num">1.778</div>
+        <div class="source-pct">12%</div>
+      </div>
+      <div class="source-row">
+        <div class="source-dot" style="background:#9CA3AF"></div>
+        <div class="source-name">Outros canais</div>
+        <div class="source-track"><div class="source-fill" style="width:13%; background:#9CA3AF;"></div></div>
+        <div class="source-num">741</div>
+        <div class="source-pct">5%</div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <div class="card-title" style="margin-bottom:14px;">Meta semestral</div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="flex:1; background:#F3F4F6; border-radius:6px; height:10px; overflow:hidden;">
+            <div style="width:74%; height:100%; background:#185FA5; border-radius:6px;"></div>
+          </div>
+          <span style="font-size:13px; font-weight:600; color:#185FA5; white-space:nowrap;">74% atingido</span>
+        </div>
+        <div style="font-size:12px; color:#9CA3AF; margin-top:6px;">Meta: 20.000 leads — Realizado: 14.820</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Dados fictícios gerados para fins de apresentação · Relatório gerado automaticamente</div>
+</main>
+
+<script>
+  const months = ['Jan','Fev','Mar','Abr','Mai','Jun'];
+
+  new Chart(document.getElementById('leadsChart'), {
+    type: 'bar',
+    data: {
+      labels: months,
+      datasets: [
+        {
+          label: 'Leads brutos',
+          data: [1800, 2100, 2400, 2600, 2950, 2970],
+          backgroundColor: '#185FA5',
+          borderRadius: 5,
+          borderSkipped: false,
+          order: 2
+        },
+        {
+          label: 'MQLs',
+          data: [310, 390, 480, 560, 660, 707],
+          type: 'line',
+          borderColor: '#15803D',
+          backgroundColor: 'rgba(21,128,61,0.08)',
+          pointBackgroundColor: '#15803D',
+          pointRadius: 4,
+          tension: 0.4,
+          fill: true,
+          order: 1
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 12, family: 'Inter' }, color: '#9CA3AF' } },
+        y: { grid: { color: '#F3F4F6' }, ticks: { font: { size: 12, family: 'Inter' }, color: '#9CA3AF' } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('channelChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Orgânico','Pago','Email','Referência','Outros'],
+      datasets: [{
+        data: [38, 27, 18, 12, 5],
+        backgroundColor: ['#185FA5','#15803D','#D97706','#DB2777','#9CA3AF'],
+        borderWidth: 3,
+        borderColor: '#ffffff',
+        hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '70%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + ctx.raw + '%' } }
+      }
+    }
+  });
+</script>
+</body>
+</html>
